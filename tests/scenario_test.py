@@ -37,11 +37,17 @@ def target():
 
 
 # ---------------------------------------------------------------- 场景 0：/docs
-print("场景 0：/docs 可用")
+print("场景 0：/docs 可用（含发布接口）")
 with urllib.request.urlopen(BASE + "/docs", timeout=15) as r:
     check("GET /docs 返回 200", r.status == 200)
 with urllib.request.urlopen(BASE + "/openapi.json", timeout=15) as r:
     check("GET /openapi.json 返回 200", r.status == 200)
+with urllib.request.urlopen(BASE + "/openapi.json", timeout=15) as r:
+    paths = json.loads(r.read())["paths"]
+    check("发布/清单接口已登记",
+          all(p in paths for p in ("/publish", "/manifest", "/manifest/raw", "/publications")),
+          ",".join(sorted(p for p in paths if p in
+                          ("/publish", "/manifest", "/manifest/raw", "/publications"))))
 
 # ------------------------------------------------- 场景 1：漏报扩容（未报齐即扩）
 print("场景 1：漏报时已知积压超出目标容量即扩容")

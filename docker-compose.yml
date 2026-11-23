@@ -5,6 +5,7 @@ services:
       - "8000:8000"
     environment:
       SCALER_DB: /data/scaler.db
+      SCALER_MANIFEST: /data/deployment.yaml
     volumes:
       - scaler-data:/data
     restart: unless-stopped
